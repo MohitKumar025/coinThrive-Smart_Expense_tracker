@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coinThrive - Smart Expense Tracker 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="webmanifest" href="#" />
+    <meta name="theme-color" content="#1FB8CD">
+    <meta name="description" content="AI-powered expense tracker with smart insights and modern design">
+    
+    <!-- Progressive Web App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ExpenseAI">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>💎 coinThrive</h1>
+                    <span class="version">25</span>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notifications">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Quick Stats Cards -->
+            <section class="stats-grid" id="statsGrid">
+                <div class="stat-card balance-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>Current Balance</h3>
+                        <p class="stat-value" id="currentBalance">₹20,183</p>
+                        <span class="stat-change positive">+12.5% from last month</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card expense-card">
+                    <div class="stat-icon">📉</div>
+                    <div class="stat-content">
+                        <h3>Monthly Expenses</h3>
+                        <p class="stat-value" id="monthlyExpenses">₹816.25</p>
+                        <span class="stat-change neutral">27% of budget</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card savings-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <h3>Savings Goal</h3>
+                        <p class="stat-value" id="savingsProgress">65%</p>
+                        <span class="stat-change positive">On track</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Insights Section -->
+            <section class="insights-section" id="insightsSection">
+                <h2>🤖 AI Insights</h2>
+                <div class="insights-grid" id="insightsGrid">
+                    <!-- Dynamic insights will be populated here -->
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-btn primary" id="quickAddBtn">
+                        <span class="action-icon">➕</span>
+                        <span>Add Expense</span>
+                    </button>
+                    <button class="action-btn secondary" id="voiceInputBtn">
+                        <span class="action-icon">🎤</span>
+                        <span>Voice Input</span>
+                    </button>
+                    <button class="action-btn secondary" id="scanReceiptBtn">
+                        <span class="action-icon">📷</span>
+                        <span>Scan Receipt</span>
+                    </button>
+                    <button class="action-btn secondary" id="analyticsBtn">
+                        <span class="action-icon">📊</span>
+                        <span>Analytics</span>
+                  </button>
+                    <button class="action-btn primary" id="askAIBtn">
+                            <span class="action-icon">🤖</span>
+                           <span>Ask AI</span>
+                               </div>
+            </section>
+
+            <!-- Recent Transactions -->
+            <section class="transactions-section">
+                <div class="section-header">
+                    <h2>Recent Transactions</h2>
+                    <div class="filter-controls">
+                        <input type="search" class="search-input" id="searchTransactions" placeholder="Search transactions...">
+                        <label for="categoryFilter" class="visually-hidden">Filter by Category</label>
+                        <select class="filter-select" id="categoryFilter" aria-label="Filter by Category">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="transactions-list" id="transactionsList">
+                    <!-- Dynamic transactions will be populated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="fabBtn" aria-label="Add new expense">
+        <span class="fab-icon">+</span>
+    </button>
+
+    <!-- Add Expense Modal -->
+    <div class="modal hidden" id="addExpenseModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Expense</h3>
+                <button class="modal-close" id="modalClose">x</button>
+            </div>
+            <form class="expense-form" id="expenseForm">
+                <div class="form-group">
+                    <label class="form-label" for="amount">Amount</label>
+                    <div class="currency-input">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" class="form-control" id="amount" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="description">Description</label>
+                    <input type="text" class="form-control" id="description" required>
+                    <div class="smart-suggestions" id="smartSuggestions"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="category">Category</label>
+                    <select class="form-control" id="category" required>
+                        <option value="">Select Category</option>
+                    </select>
+                    <div class="ai-suggestion" id="aiSuggestion"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="date">Date</label>
+                    <div class="date-input-group">
+                        <input type="date" class="form-control" id="date" required>
+                        <div class="quick-date-buttons">
+                            <button type="button" class="quick-date-btn" data-days="0">Today</button>
+                            <button type="button" class="quick-date-btn" data-days="1">Yesterday</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn--secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div class="modal hidden" id="analyticsModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Analytics Dashboard</h3>
+                <button class="modal-close" id="analyticsModalClose"> x </button>
+            </div>
+            <div class="analytics-content">
+                <div class="chart-controls">
+                    <div class="time-range-tabs">
+                        <button class="tab-btn active" data-range="weekly">Weekly</button>
+                        <button class="tab-btn" data-range="monthly">Monthly</button>
+                        <button class="tab-btn" data-range="yearly">Yearly</button>
+                    </div>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <h4>Spending Trends</h4>
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <h4>Category Breakdown</h4>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="budget-comparison">
+                    <h4>Budget vs Actual</h4>
+                    <div class="budget-bars" id="budgetBars"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal hidden" id="settingsModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings & Preferences</h3>
+                <button class="modal-close" id="settingsModalClose"> x </button>
+            </div>
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h4>Budget Settings</h4>
+                    <div class="form-group">
+                        <label class="form-label">Monthly Budget</label>
+                        <input type="number" class="form-control" id="monthlyBudget" value="3000 "placeholder ="Set your monthly budget" required>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h4>Goals</h4>
+                    <div class="goals-list" id="goalsList">
+                        <!-- Dynamic goals will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h4>Export Data</h4>
+                    <div class="export-buttons">
+                        <button class="btn btn--outline" id="exportCSV">Export as CSV</button>
+                        <button class="btn btn--outline" id="exportPDF">Export as PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-notification hidden" id="toastNotification">
+        <div class="toast-content">
+            <span class="toast-icon">✓</span>
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- Navigation Bottom Bar (Mobile) -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-section="dashboard">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-section="analytics">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Analytics</span>
+        </button>
+        <button class="nav-item" data-section="add">
+            <span class="nav-icon">➕</span>
+            <span class="nav-label">Add</span>
+        </button>
+        <button class="nav-item" data-section="goals">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">Goals</span>
+        </button>
+        <button class="nav-item" data-section="settings">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">Settings</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
